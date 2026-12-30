@@ -1,0 +1,82 @@
+/* Colours taken from the Royal Kingdom logo. Change them here. */
+:root{
+  --cocoa:#3b1f16; --cocoa-deep:#24130d; --gold:#e8be57; --gold-light:#fde497; --gold-deep:#c8922f; --cream:#fdf8ee;
+  color-scheme:light;
+  --bg:var(--cream); --text:var(--cocoa); --accent:var(--cocoa); --on-accent:var(--gold-light);
+  --surface:#f8eed9; --line:#e6d0a1; --shadow:#3b1f1626;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark; --bg:var(--cocoa-deep); --text:#fbeed0; --accent:var(--gold); --on-accent:var(--cocoa-deep);
+  --surface:var(--cocoa); --line:#69482a; --shadow:#0007;
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark; --bg:var(--cocoa-deep); --text:#fbeed0; --accent:var(--gold); --on-accent:var(--cocoa-deep);
+  --surface:var(--cocoa); --line:#69482a; --shadow:#0007;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(80px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3,.brand,#idea{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.15}
+h1{font-size:clamp(2.6rem,8vw,5.2rem);margin:.2em 0}h2{font-size:clamp(2rem,5vw,3.2rem);margin:0 0 .6em}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:calc(14px + env(safe-area-inset-top,0px)) 5vw 14px;background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{font-size:1.3rem;text-decoration:none}#links{display:flex;gap:24px}#links a{text-decoration:none}#links a:hover{text-decoration:underline wavy;text-underline-offset:6px}
+#menu{display:none;background:none;border:1px solid var(--line);border-radius:99px;padding:6px 16px}
+section{max-width:1150px;margin:auto;padding:80px 5vw}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.75rem}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;min-height:80vh}
+.stack{position:relative;height:420px;--x:0;--y:0}
+.stack div{position:absolute;width:62%;aspect-ratio:3/4;display:grid;place-items:center;border:1px solid var(--line);border-radius:140px 140px 24px 24px;background:var(--surface);box-shadow:0 20px 40px var(--shadow);font:italic 2rem Fraunces,Georgia,serif;transition:transform .25s}
+.stack div:nth-of-type(1){left:0;top:50px;transform:rotate(-9deg) translate(calc(var(--x)*-14px),calc(var(--y)*-14px))}
+.stack div:nth-of-type(2){right:0;top:20px;transform:rotate(8deg) translate(calc(var(--x)*14px),calc(var(--y)*14px))}
+.stack div:nth-of-type(3){left:19%;top:0;transform:translate(calc(var(--x)*24px),calc(var(--y)*24px))}
+.btn{display:inline-block;border:1.5px solid var(--accent);border-radius:99px;padding:11px 24px;background:none;text-decoration:none;font-weight:700;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px var(--shadow)}.solid{background:var(--accent);color:var(--on-accent)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}.chips .btn{padding:6px 18px;border-width:1px}.chips [aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.gallery{columns:3;column-gap:20px}
+.card{display:block;width:100%;break-inside:avoid;margin:0 0 20px;padding:10px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:22px;transition:transform .3s,box-shadow .3s}
+.card:hover,.card:focus-visible{transform:rotate(-1.5deg) translateY(-6px);box-shadow:0 18px 34px var(--shadow)}
+.art{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;display:grid;place-items:center;background:repeating-linear-gradient(45deg,var(--surface) 0 12px,var(--line) 12px 13px);font-size:.85rem}
+.card:nth-child(3n+2) .art{aspect-ratio:1}
+.card h3,.find h3{margin:12px 6px 2px}.card small{margin:0 6px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.spark{padding:36px;border-radius:32px 120px 32px 32px;border:1px solid var(--line);background:var(--surface)}#idea{font-size:1.9rem;min-height:4.6em}
+.themes{display:grid;gap:14px}.themes button{display:flex;justify-content:space-between;padding:22px 28px;background:none;border:1px solid var(--line);border-radius:99px;font:1.3rem Fraunces,Georgia,serif;transition:padding .3s,background .3s}.themes button:hover{padding-left:44px;background:var(--surface)}
+.finds{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}.find{padding:14px;border:1px solid var(--line);border-radius:24px}.find .art{aspect-ratio:4/3}
+.about{text-align:center}.about p{font:italic clamp(1.3rem,3vw,1.9rem)/1.5 Fraunces,Georgia,serif}
+footer{text-align:center;padding:40px 5vw;border-top:1px solid var(--line)}
+dialog{width:min(440px,92vw);border:1px solid var(--line);border-radius:26px;background:var(--bg);color:var(--text)}dialog::backdrop{background:var(--shadow);backdrop-filter:blur(6px)}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;translate:-50% 0;padding:10px 22px;border-radius:99px;background:var(--accent);color:var(--on-accent);opacity:0;pointer-events:none;transition:opacity .3s}#toast.show{opacity:1}
+.reveal{opacity:0;translate:0 30px;transition:opacity .7s,translate .7s}.reveal.in{opacity:1;translate:none}
+@media(max-width:850px){.gallery{columns:2}.hero,.split{grid-template-columns:1fr}}
+@media(max-width:620px){#menu{display:block}#links{display:none;width:100%;flex-direction:column;gap:10px;padding-top:12px}#links.open{display:flex}.stack{height:340px}section{padding:56px 6vw}}
+@media(max-width:420px){.gallery{columns:1}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;translate:none}}
+
+/* theme touches */
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:44px;height:44px;border-radius:50%;transition:rotate .5s}.brand:hover img{rotate:-12deg}
+h1 em{color:var(--gold-deep)}
+h2::after{content:"";display:block;width:56px;height:3px;margin-top:10px;background:var(--gold);border-radius:9px}.about h2::after{margin-inline:auto}
+.stack div:nth-of-type(3){background:var(--cocoa);color:var(--gold-light);border-color:var(--gold);outline:1px solid var(--gold);outline-offset:-10px}
+.spark{position:relative}.spark::after{content:"♛";position:absolute;top:14px;right:44px;font-size:2rem;color:var(--gold-deep);rotate:12deg}
+.spark:hover::after{animation:hop .6s}@keyframes hop{50%{translate:0 -10px;rotate:-10deg}}
+.sparkle{position:fixed;z-index:9;width:8px;height:8px;background:var(--gold);pointer-events:none;rotate:45deg;animation:burst .7s ease-out forwards}
+@keyframes burst{to{translate:var(--dx) var(--dy);opacity:0;scale:.3}}
+footer{background:var(--cocoa);color:var(--gold-light);border:0}
+
+/* playful layer */
+.hand{font:600 1.6rem Caveat,cursive;rotate:-3deg;margin-top:20px}
+.stack div:not(.float){transition:transform .25s,scale .3s}.stack div:hover{scale:1.07;z-index:2}
+.stack div:nth-of-type(1){background:var(--gold-light);color:var(--cocoa)}.stack div:nth-of-type(2){background:var(--gold);color:var(--cocoa)}
+.float{position:absolute;z-index:3;font-size:2.4rem;animation:bob 3s ease-in-out infinite}
+.f1{left:4%;top:0}.f2{right:2%;bottom:10px;animation-delay:-1s}.f3{left:8%;bottom:0;animation-delay:-2s}.f4{right:8%;top:-10px;animation-delay:-.5s}
+@keyframes bob{50%{translate:0 -18px;rotate:12deg}}
+.ribbon{overflow:hidden;background:var(--gold);color:var(--cocoa);rotate:-2deg;width:104%;margin-left:-2%}
+.ribbon p{margin:0;padding:12px 0;white-space:nowrap;width:max-content;font:600 1.8rem Caveat,cursive;animation:slide 40s linear infinite}
+@keyframes slide{to{translate:-50% 0}}
+.btn:hover{animation:wiggle .45s}@keyframes wiggle{30%{rotate:-4deg}65%{rotate:4deg}}
+.card:nth-child(odd){rotate:-1.5deg}.card:nth-child(even){rotate:1.5deg}.card:hover{rotate:0deg;scale:1.04}
+.card:nth-child(3n+1){background:var(--gold-light);color:var(--cocoa)}.card:nth-child(3n+2){background:var(--gold);color:var(--cocoa)}
+.themes button:hover{background:var(--gold);color:var(--cocoa);rotate:-1deg}
+.find{transition:rotate .3s,translate .3s}.find:hover{rotate:1.5deg;translate:0 -8px}
+@media(prefers-reduced-motion:reduce){.float,.ribbon p,.btn:hover{animation:none}}
